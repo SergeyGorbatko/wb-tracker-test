@@ -4,7 +4,7 @@
 
 ## 📋 Описание
 
-Сервис каждые 5 минут:
+Сервис каждый час:
 
 1. Запрашивает актуальные тарифы из [WB API](https://common-api.wildberries.ru/api/v1/tariffs/box)
 2. Сохраняет данные в PostgreSQL
@@ -56,6 +56,7 @@ npm run dev
 | `POSTGRES_USER`                | Пользователь БД                  | `postgres`    |
 | `POSTGRES_PASSWORD`            | Пароль БД                        | `postgres`    |
 | `APP_PORT`                     | Порт приложения                  | `5000`        |
+| `WB_API_KEY`                   | API ключ Wildberries             | —             |
 | `GOOGLE_SERVICE_ACCOUNT_EMAIL` | Email сервисного аккаунта Google | —             |
 | `GOOGLE_PRIVATE_KEY`           | Приватный ключ Google            | —             |
 | `LOG_LEVEL`                    | Уровень логирования              | `info`        |
