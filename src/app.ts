@@ -7,7 +7,7 @@ await seed.run();
 
 console.log("All migrations and seeds have been run");
 
-const job = new CronJob("* * * * *", async () => {
+const job = new CronJob("0 * * * *", async () => {
     try {
         const result = await runTariffJob();
         console.log(`Job completed: saved ${result.savedCount} tariffs, exported to ${result.exportedSpreadsheets.length} spreadsheets`);

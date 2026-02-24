@@ -51,10 +51,8 @@ async function fetchWithRetry<T>(fetchFn: () => Promise<T>, retryCount: number, 
 
             if (attempt < retryCount) {
                 // For rate limit (429), use longer delay
-                const delayMs = isRateLimit
-                    ? RATE_LIMIT_DELAY_MS
-                    : RETRY_DELAY_MS * Math.pow(2, attempt - 1);
-                
+                const delayMs = isRateLimit ? RATE_LIMIT_DELAY_MS : RETRY_DELAY_MS * Math.pow(2, attempt - 1);
+
                 apiLogger.warn(`Retrying ${operationName} in ${delayMs}ms... ${isRateLimit ? "(Rate limit detected)" : ""}`);
                 await delay(delayMs);
             }

@@ -1,5 +1,47 @@
+# Dependencies
 node_modules
-.local
+.pnp
+.pnp.js
+
+# Environment variables
 .env
+.env.local
+.env.*.local
+
+# Build output
 dist
+build
+*.tsbuildinfo
+
+# Logs
 logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE
+.idea
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+coverage
+*.lcov
+.nyc_output
+
+# Temporary files
+tmp
+temp
+.cache
+
+# Misc
+*.bak
+*.tmp
+Thumbs.db
