@@ -3,7 +3,7 @@ import { z } from "zod";
 dotenv.config();
 
 const envSchema = z.object({
-    NODE_ENV: z.union([z.undefined(), z.enum(["development", "production"])]),
+    NODE_ENV: z.union([z.undefined(), z.enum(["development", "production", "test"])]),
     POSTGRES_HOST: z.union([z.undefined(), z.string()]),
     POSTGRES_PORT: z
         .string()
@@ -19,6 +19,8 @@ const envSchema = z.object({
             .regex(/^[0-9]+$/)
             .transform((value) => parseInt(value)),
     ]),
+    GOOGLE_SERVICE_ACCOUNT_EMAIL: z.string().optional(),
+    GOOGLE_PRIVATE_KEY: z.string().optional(),
 });
 
 const env = envSchema.parse({
@@ -29,6 +31,8 @@ const env = envSchema.parse({
     POSTGRES_PASSWORD: process.env.POSTGRES_PASSWORD,
     NODE_ENV: process.env.NODE_ENV,
     APP_PORT: process.env.APP_PORT,
+    GOOGLE_SERVICE_ACCOUNT_EMAIL: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
+    GOOGLE_PRIVATE_KEY: process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
 });
 
 export default env;

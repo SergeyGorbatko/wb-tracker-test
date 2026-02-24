@@ -1,5 +1,5 @@
 # provide a name if you wish
-# name: btlz-test
+name: wb-tracker-test
 
 networks:
   postgres-net:

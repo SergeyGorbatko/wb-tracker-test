@@ -4,7 +4,7 @@
  */
 export async function seed(knex) {
     await knex("spreadsheets")
-        .insert([{ spreadsheet_id: "some_spreadsheet" }])
+        .insert([{ spreadsheet_id: "1y4rumGIqT147fhcHcL2oOU5OKqgEoAEi8NjbYXNVF0Y" }])
         .onConflict(["spreadsheet_id"])
         .ignore();
 }
