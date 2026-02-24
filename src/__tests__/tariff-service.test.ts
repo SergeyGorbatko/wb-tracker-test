@@ -61,7 +61,7 @@ describe("TariffService", () => {
 
             expect(mockAxiosGet).toHaveBeenCalledWith(
                 "https://common-api.wildberries.ru/api/v1/tariffs/box",
-                { params: { date: "2026-02-24" }, timeout: 30000 }
+                { params: { date: "2026-02-24" }, timeout: 30000, headers: {} }
             );
             expect(result).toEqual(mockResponse);
         });
@@ -73,7 +73,7 @@ describe("TariffService", () => {
 
             expect(mockAxiosGet).toHaveBeenCalledWith(
                 "https://common-api.wildberries.ru/api/v1/tariffs/box",
-                { params: { date: "2026-02-20" }, timeout: 30000 }
+                { params: { date: "2026-02-20" }, timeout: 30000, headers: {} }
             );
         });
     });

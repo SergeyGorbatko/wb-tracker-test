@@ -3,6 +3,7 @@ import dayjs from "dayjs";
 import { TariffsBoxResponse, TariffsBoxWarehouse } from "#types/tariffs-box.js";
 import { updateStocksCoefs } from "#services/google-sheets.js";
 import axios from "axios";
+import env from "#config/env/env.js";
 import { TariffFetchError, TariffSaveError, GoogleSheetsExportError, DatabaseError } from "#errors/index.js";
 import { apiLogger, dbLogger, jobLogger, errorLogger } from "#utils/logger.js";
 
@@ -70,11 +71,16 @@ export async function fetchTariffs(params?: FetchTariffsParams): Promise<Tariffs
     try {
         apiLogger.info(`Fetching tariffs for date: ${date}`);
 
+        const headers = env.WB_API_KEY
+            ? { Authorization: `Bearer ${env.WB_API_KEY}` }
+            : {};
+
         const response = await fetchWithRetry(
             async () =>
                 axios.get<TariffsBoxResponse>(url, {
                     params: { date },
                     timeout: 30000,
+                    headers,
                 }),
             retryCount,
             "fetch tariffs",
